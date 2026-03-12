@@ -1,0 +1,55 @@
+% ============================================================
+% 学术简历 LaTeX 主模板
+% 学习来源：CissyDuan/resume（段思雨，北京大学）
+% 用途：学术CV / 硕博申请 / 岗位申请
+% 编译方式：XeLaTeX（支持中文）
+% ============================================================
+
+\documentclass[11pt, a4paper]{article}
+
+% --- 加载自定义样式 ---
+\usepackage{settings}  % 所有样式设置都在 settings.sty 中
+
+% --- 加载参考文献（你的论文列表）---
+% 如果还没有发表论文，可以先注释掉这两行
+% \usepackage[style=numeric, sorting=ydnt]{biblatex}  % ydnt = 按年份降序排列
+% \addbibresource{own-bib.bib}
+
+% ============================================================
+% 文档开始
+% ============================================================
+\begin{document}
+
+% --- 页眉：个人基本信息 ---
+\begin{center}
+    {\LARGE\bfseries 你的姓名 / Your Name}  % ← 改成你的名字
+    
+    \vspace{6pt}
+    
+    % 联系方式（一行排列，用竖线分隔）
+    \faEnvelope\ your.email@example.com \quad
+    \faPhone\ +86-xxx-xxxx-xxxx \quad
+    \faGithub\ \href{https://github.com/your-username}{github.com/your-username} \quad
+    \faGlobe\ \href{https://your-website.com}{your-website.com}
+\end{center}
+
+\vspace{-8pt}
+\noindent\rule{\textwidth}{0.4pt}  % 分隔线
+
+% --- 模块化内容（按需取消注释）---
+\input{content/education}        % 教育经历
+\input{content/research}         % 研究经历
+\input{content/publications}     % 发表论文（没有可先注释掉）
+\input{content/skills}           % 技能清单
+
+% --- 如果需要更多模块，可以自行添加 ---
+% \input{content/clinical}       % 临床实习经历（SLP专用）
+% \input{content/awards}         % 获奖荣誉
+% \input{content/service}        % 学术服务（审稿、助教等）
+% \input{content/certifications} % 专业认证
+
+% --- 论文列表（如果使用biblatex）---
+% \nocite{*}  % 列出bib文件中的所有论文
+% \printbibliography[title={Publications}]
+
+\end{document}
