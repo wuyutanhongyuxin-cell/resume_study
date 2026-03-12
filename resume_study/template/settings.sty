@@ -1,0 +1,139 @@
+% ============================================================
+% settings.sty — 学术简历样式配置
+% 
+% 这个文件控制简历的"外观"：字体、颜色、间距、图标等
+% 修改这里可以改变整份简历的视觉风格，而不影响内容
+% ============================================================
+\ProvidesPackage{settings}
+
+% ============================================================
+% 1. 页面布局
+% ============================================================
+\usepackage[
+    a4paper,          % A4纸张（国际通用；美国用letterpaper）
+    left=1.5cm,       % 左边距
+    right=1.5cm,      % 右边距
+    top=1.5cm,        % 上边距
+    bottom=1.5cm      % 下边距
+]{geometry}
+
+% ============================================================
+% 2. 字体设置（XeLaTeX 专用）
+% ============================================================
+\usepackage{fontspec}       % XeLaTeX 字体支持
+\usepackage{xeCJK}          % 中文支持（如果简历需要中文内容）
+
+% 英文字体（可替换为你喜欢的字体）
+% 常见选择：Times New Roman, Palatino, Garamond, Calibri
+\setmainfont{Times New Roman}[
+    BoldFont = Times New Roman Bold,
+    ItalicFont = Times New Roman Italic
+]
+
+% 中文字体（macOS用户可用"宋体"，Linux用户需安装字体）
+% 如果编译报错，注释掉下面这行
+% \setCJKmainfont{SimSun}
+
+% ============================================================
+% 3. 颜色定义
+% ============================================================
+\usepackage[dvipsnames]{xcolor}
+
+% 主题色（用于标题、链接等）
+\definecolor{primary}{HTML}{2E5090}    % 学术蓝（稳重专业）
+\definecolor{secondary}{HTML}{555555}  % 深灰（正文辅助）
+\definecolor{accent}{HTML}{C0392B}     % 强调红（少量使用）
+
+% 其他可选主题色：
+% \definecolor{primary}{HTML}{1A5276}  % 深海蓝
+% \definecolor{primary}{HTML}{1E8449}  % 学术绿
+% \definecolor{primary}{HTML}{6C3483}  % 优雅紫
+
+% ============================================================
+% 4. 超链接设置
+% ============================================================
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    urlcolor=primary,
+    citecolor=primary,
+    pdftitle={Academic CV},      % PDF元数据标题
+    pdfauthor={Your Name}        % ← 改成你的名字
+}
+
+% ============================================================
+% 5. 图标（Font Awesome）
+% ============================================================
+\usepackage{fontawesome5}  % 提供 \faEnvelope, \faPhone, \faGithub 等图标
+% 常用图标速查：
+%   \faEnvelope    邮箱
+%   \faPhone       电话
+%   \faGithub      GitHub
+%   \faGlobe       个人网站
+%   \faLinkedin    LinkedIn
+%   \faOrcid       ORCID
+%   \faGraduationCap  学历
+
+% ============================================================
+% 6. 自定义命令（简化简历内容编写）
+% ============================================================
+
+% --- 章节标题命令 ---
+% 用法：\cvsection{Education}
+\newcommand{\cvsection}[1]{%
+    \vspace{10pt}
+    {\large\bfseries\color{primary} #1}
+    \vspace{2pt}
+    \hrule height 0.5pt
+    \vspace{6pt}
+}
+
+% --- 经历条目命令 ---
+% 用法：\cventry{机构名}{职位/学位}{地点}{时间}{描述内容}
+\newcommand{\cventry}[5]{%
+    \noindent
+    \textbf{#1} \hfill \textit{#4} \\
+    \textit{#2} \hfill #3 \\
+    #5
+    \vspace{6pt}
+}
+
+% --- 简洁条目命令（无描述）---
+% 用法：\cventryshort{名称}{说明}{时间}
+\newcommand{\cventryshort}[3]{%
+    \noindent
+    \textbf{#1} \quad #2 \hfill \textit{#3} \\
+    \vspace{2pt}
+}
+
+% --- 技能条目命令 ---
+% 用法：\cvskill{类别}{具体技能}
+\newcommand{\cvskill}[2]{%
+    \noindent
+    \textbf{#1:} #2 \\
+    \vspace{2pt}
+}
+
+% ============================================================
+% 7. 列表与间距
+% ============================================================
+\usepackage{enumitem}
+\setlist[itemize]{
+    nosep,                  % 取消列表项间距（简历要紧凑）
+    leftmargin=1.5em,       % 左缩进
+    label=\textbullet       % 圆点符号
+}
+
+% 段落间距
+\setlength{\parindent}{0pt}    % 取消首行缩进
+\setlength{\parskip}{0pt}      % 取消段落间距
+
+% ============================================================
+% 8. 其他实用包
+% ============================================================
+\usepackage{multicol}    % 多栏排版（技能部分可能用到）
+\usepackage{tabularx}    % 灵活表格
+\usepackage{graphicx}    % 图片支持（如需放照片）
+
+\pagestyle{empty}        % 不显示页码（单页简历不需要）

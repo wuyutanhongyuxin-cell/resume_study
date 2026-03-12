@@ -1,0 +1,59 @@
+% ============================================================
+% own-bib.bib — 个人论文引用库
+%
+% 使用方法：
+%   1. 把你发表的每篇论文按下面的格式添加到这个文件
+%   2. 在 main.tex 中启用 biblatex 相关设置
+%   3. 编译顺序：xelatex → biber → xelatex → xelatex
+%
+% 下面是段思雨团队论文的格式示例，供你参考格式写法
+% 实际使用时替换为你自己的论文
+% ============================================================
+
+% --- 格式示例1：会议论文（Conference Paper）---
+@inproceedings{duan-etal-2024-restoring,
+    title     = {Restoring Ancient Ideograph: A Multimodal Multitask Neural Network Approach},
+    author    = {Duan, Siyu and Wang, Jun and Su, Qi},
+    booktitle = {Proceedings of the 2024 Joint International Conference on Computational Linguistics, Language Resources and Evaluation (LREC-COLING 2024)},
+    year      = {2024},
+    pages     = {14005--14015},
+    publisher = {ELRA and ICCL},
+    address   = {Torino, Italia}
+}
+
+% --- 格式示例2：期刊论文（Journal Article）---
+@article{wang-etal-2024-evol,
+    title   = {Evol project: a comprehensive online platform for quantitative analysis of ancient literature},
+    author  = {Wang, Jun and Duan, Siyu and Fu, Binghao and Gao, Liangcai and Su, Qi},
+    journal = {Humanities and Social Sciences Communications},
+    volume  = {11},
+    number  = {291},
+    year    = {2024},
+    doi     = {10.1057/s41599-024-02763-6}
+}
+
+% --- 格式示例3：ACM会议论文 ---
+@inproceedings{duan-etal-2021-query,
+    title     = {Query-Variant Advertisement Text Generation with Association Knowledge},
+    author    = {Duan, Siyu and Li, Wei and Cai, Jing and He, Yancheng and Wu, Yunfang},
+    booktitle = {Proceedings of the 30th ACM International Conference on Information \& Knowledge Management (CIKM '21)},
+    year      = {2021},
+    pages     = {412--421},
+    doi       = {10.1145/3459637.3482290}
+}
+
+% ============================================================
+% BibTeX 条目类型速查
+% ============================================================
+% @article       → 期刊论文
+% @inproceedings → 会议论文
+% @book          → 书籍
+% @inbook        → 书中的某一章
+% @mastersthesis → 硕士论文
+% @phdthesis     → 博士论文
+% @misc          → 其他（预印本、网页等）
+% @techreport    → 技术报告
+
+% ============================================================
+% 在下面添加你自己的论文（替换上面的示例）
+% ============================================================
